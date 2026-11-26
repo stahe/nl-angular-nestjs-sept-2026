@@ -1,0 +1,826 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Een client-servervoorbeeld met Angular/NestJS">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-angular-nestjs-sept-2026/inleiding.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="hoofdstuk-1---de-werkomgeving-inrichten.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>1. Inleiding - Een client-servervoorbeeld met Angular/NestJS</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Een client-servervoorbeeld met Angular/NestJS";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-inleiding" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Een client-servervoorbeeld met Angular/NestJS" class="md-header__button md-logo" aria-label="Een client-servervoorbeeld met Angular/NestJS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Een client-servervoorbeeld met Angular/NestJS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Inleiding
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-angular-nestjs-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Een client-servervoorbeeld met Angular/NestJS" class="md-nav__button md-logo" aria-label="Een client-servervoorbeeld met Angular/NestJS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Een client-servervoorbeeld met Angular/NestJS
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-angular-nestjs-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="inleiding.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-een-stapsgewijze-herbouw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Een stapsgewijze herbouw
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-voor-wie-dit-document-bedoeld-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Voor wie dit document bedoeld is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-de-architectuur-van-de-applicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. De architectuur van de applicatie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-gebruikte-hulpmiddelen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Gebruikte hulpmiddelen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-functionaliteit-van-de-applicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. Functionaliteit van de applicatie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-wat-is-veranderd-en-wat-niet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6. Wat is veranderd en wat niet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-opbouw-van-dit-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7. Opbouw van dit document
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-1---de-werkomgeving-inrichten.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Hoofdstuk 1 - De werkomgeving inrichten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-2---inleiding-tot-nestjs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Hoofdstuk 2 - Inleiding tot [NestJS]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-3---de-nestjs-server-voor-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Hoofdstuk 3 - De [NestJS]-server voor de applicatie [RdvMedecins]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-4---inleiding-tot-angular.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Hoofdstuk 4 - Inleiding tot [Angular]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-5---de-angular-client-van-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Hoofdstuk 5 - De [Angular]-client van de applicatie [RdvMedecins]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-6---conclusie-en-volgende-stappen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Hoofdstuk 6 - Conclusie en volgende stappen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="introduction" name="introduction" class="odt-bookmark-anchor"></span></p>
+<h1 id="1-inleiding">1. <span style="color: #2e74b5">Inleiding</span></h1>
+<p>De PDF van het document staat |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQBxiDKKWGfPS7QnTEAJluNDAQtaVr9C0EssiSL4lF3WwzQ?e=5F39ci">HIER</a>|.</p>
+<p>De codes van het document staan |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQDA4DYZ2C5lQYEJjwFs1KXDAQ_-dZGQaYd9vWpExuuatc4?e=yFu34t">HIER</a>|.</p>
+<p>Dit document is een product van <strong>de AI Claude van Anthropic</strong>. Het doel is het document [A Client/Server Example - AngularJS 1.x / Spring 4 ] op twee manieren te transponeren:</p>
+<ul>
+<li>de client AngularJS 1.x wordt vervangen door een client [Angular] 22;</li>
+<li>het Java-webframework Spring MVC wordt vervangen door het webframework NestJS;</li>
+</ul>
+<p><strong>Claude van Anthropic (AI)</strong> heeft het meeste werk gedaan (90%):</p>
+<ul>
+<li><strong>codegeneratie:</strong> Claude heeft alle code gegenereerd. Ik heb die alleen getest door de gegenereerde cursus te volgen</li>
+<li><strong>Generatie van de cursus in ODT-formaat:</strong> Claude heeft op mijn verzoek meerdere versies gegenereerd. Hier was ik vooral betrokken.</li>
+</ul>
+<p><strong>Opmerking</strong>: Bij het lezen van de door <strong>de AI van Claude</strong> gegenereerde cursus merkte ik dat er veel concepten te begrijpen zijn. Als het hoofddoel van de lezer is „NestJS te leren”, is er een eenvoudiger voorbeeld beschikbaar in het document [<a href="https://stahe.github.io/nl-typescript-nestjs-sept-2026/">Introduction to the TypeScript language and the NestJS web framework through examples (2026)</a>]. De lezer kan daarna naar dit document terugkeren om het <strong>Angular</strong>-framework aan de clientkant te begrijpen.</p>
+<p><strong>Serge Tahé</strong>, september 2026</p>
+<p>==</p>
+<p>Dit document is een vervolg op de cursus <a href="https://stahe.github.io/nl-spring-angular1.x-juillet-2014/"><u><span style="color: #0563c1">„Een client-servervoorbeeld - AngularJS 1.x / Spring 4</span></u></a>,<a href="https://stahe.github.io/nl-spring-angular1.x-juillet-2014/"><u><span style="color: #0563c1">”</span></u></a> uit 2014. In dat oorspronkelijke document werd een kleine applicatie voor het plannen van medische afspraken („[RdvMedecins]”) gebouwd met een <strong>Spring 4 / Spring Data / Spring MVC-</strong>server en een <strong>AngularJS 1.x-</strong>client.</p>
+<p>Twaalf jaar later zijn de twee gebruikte frameworks sterk geëvolueerd, of zelfs in het algemene gebruik vervangen:</p>
+<ul>
+<li>aan de serverkant is <strong>[NestJS]</strong> uitgegroeid tot een van de meest gebruikte Node.js/TypeScript-frameworks voor het bouwen van gestructureerde webapplicaties, met een filosofie die lijkt op die van Spring (modules, controllers, services, dependency injection) maar binnen het JavaScript/TypeScript-ecosysteem;</li>
+<li>aan de clientkant is <strong>AngularJS 1.x</strong> vanaf 2016 volledig herschreven onder de naam <strong>[Angular]</strong> (2, 4, 5… tot en met versie 22, die in dit document wordt gebruikt), met een op componenten gebaseerde architectuur en, recenter, een op <strong>signals</strong> gebaseerd reactiviteitssysteem dat het waarnemingsmechanisme ($watch) van AngularJS 1.x vervangt.</li>
+</ul>
+<p>Het doel van dit document is om de oorspronkelijke casus - dezelfde applicatie, dezelfde functionaliteit, dezelfde database - opnieuw te bekijken en <strong>opnieuw op te bouwen</strong> <strong>met actuele hulpmiddelen</strong>, waarbij de didactische opbouw van het document uit 2014 zo veel mogelijk behouden blijft.</p>
+<p><span id="une-reconstruction-par-etapes" name="une-reconstruction-par-etapes" class="odt-bookmark-anchor"></span></p>
+<h2 id="11-een-stapsgewijze-herbouw">1.1. <span style="color: #2e74b5">Een stapsgewijze herbouw</span></h2>
+<p>Het oorspronkelijke document telde ongeveer 300 pagina&#x27;s en behandelde, naast de kernfunctionaliteit van de applicatie - rolgebaseerde authenticatie (Spring Security) - twaalf opeenvolgende voorbeelden om AngularJS 1.x stap voor stap te leren. Het in één keer herbouwen van al die inhoud zou zowel tijdrovend als moeilijk verteerbaar zijn.</p>
+<p>Dit document behandelt daarom de <strong>eerste twee stappen</strong> van de herbouw:</p>
+<ul>
+<li>de algemene architectuur van de applicatie (in principe ongewijzigd);</li>
+<li>de database (ongewijzigd, afgezien van de toevoeging van de tabel [users]);</li>
+<li>de complete [NestJS]-server, met alle functionaliteit voor het raadplegen en boeken/annuleren van afspraken;</li>
+<li><strong>tokengebaseerde authenticatie (JWT) en rolgebaseerde toegangscontrole</strong> (ADMIN/USER), het equivalent van de Spring Security-laag in het oorspronkelijke document;</li>
+<li>de bijbehorende [Angular]-client, met dezelfde functionaliteit, een inlogscherm, een Bootstrap-interface die is afgestemd op de rol van de ingelogde gebruiker en de mogelijkheid om de interface om te schakelen tussen Frans en Engels ([@ngx-translate/core]).</li>
+</ul>
+<p>Twee onderdelen van het oorspronkelijke document vallen in dit stadium buiten dit document: de „debug”-modus van de oorspronkelijke client (weergave van het ruwe model van de huidige view), die <strong>bewust</strong> is weggelaten in deze port (zie hoofdstuk 6 voor de motivering van deze keuze), en de configuratie van een kunstmatige netwerkvertraging, die naar een latere stap is verschoven.</p>
+<p><span id="a-qui-sadresse-ce-document" name="a-qui-sadresse-ce-document" class="odt-bookmark-anchor"></span></p>
+<h2 id="12-voor-wie-dit-document-bedoeld-is">1.2. <span style="color: #2e74b5">Voor wie dit document bedoeld is</span></h2>
+<p>Dit document gaat uit van geen enkele voorkennis van [NestJS] of Angular. Elk nieuw concept (decorator, dependency injection, component, signal, enzovoort) wordt uitgelegd op het moment dat het voorkomt, zo uitgebreid mogelijk - ook voor lezers die nog nooit één regel TypeScript hebben geschreven.</p>
+<p>Toch is enige basiskennis nuttig om het meeste uit dit document te halen:</p>
+<ul>
+<li>een basaal begrip van de taal JavaScript (variabelen, functies, arrays, objecten);</li>
+<li>een basaal begrip van HTTP-uitwisselingen in een webapplicatie (methoden GET/POST, JSON-formaat);</li>
+<li>gangbare tags in de taal HTML;</li>
+<li>het gebruik van de opdrachtregel (cd, npm install…).</li>
+</ul>
+<p>U hoeft de taal <strong>TypeScript</strong> (die zowel aan de server- als aan de clientkant wordt gebruikt) niet vooraf te kennen: het is een superset van JavaScript die een typesysteem toevoegt, dat in het hele document wordt uitgelegd telkens wanneer het wordt gebruikt. Geïnteresseerde lezers kunnen het document [Introduction to the TypeScript language and the NestJS web framework through examples (2026)] raadplegen, waarin TypeScript uitgebreid wordt uitgelegd.</p>
+<p><span id="larchitecture-de-lapplication" name="larchitecture-de-lapplication" class="odt-bookmark-anchor"></span></p>
+<h2 id="13-de-architectuur-van-de-applicatie">1.3. <span style="color: #2e74b5">De architectuur van de applicatie</span></h2>
+<p>De algemene architectuur van de applicatie is sinds het oorspronkelijke document niet veranderd:</p>
+<ul>
+<li>een webserver levert één enkel HTML/CSS/JS-document, dat een [Angular]-applicatie bevat die is gebouwd op het <strong>componentmodel</strong> (view + bijbehorende logica) en die <strong>services</strong> gebruikt om met de server te communiceren;</li>
+<li>de gebruiker werkt met de views die in de browser worden getoond. De acties van de gebruiker vereisen soms een verzoek aan de [NestJS]-server, die het verzoek verwerkt en een <strong>JSON-</strong>antwoord (JavaScript Object Notation) teruggeeft; dit antwoord wordt gebruikt om de aan de gebruiker getoonde view bij te werken.</li>
+</ul>
+<p><span style="color: #000000">De behandelde applicatie krijgt de volgende architectuur:</span></p>
+<p><img src="images/100000000000037D00000304C7B707C5.png" width="447" height="386" style="width:11.815cm;height:10.213cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000037D00000304C7B707C5.png" /></p>
+<ul>
+<li><span style="color: #000000">In [1] richt de gebruiker van de </span><strong>[Angular]</strong><span style="color: #000000">-applicatie zich tot de laag [presentation] en </span>[2]<span style="color: #000000"> van die applicatie;</span></li>
+<li><span style="color: #000000">om de door de gebruiker gevraagde actie uit te voeren, kan de laag [presentation] </span>[2]<span style="color: #000000"> de laag [Services] [3] aanroepen;</span></li>
+<li><span style="color: #000000">om de gevraagde dienst te leveren, kan de laag [3] [4] aanroepen, de externe JSON-server die is geïmplementeerd met </span><strong>[NestJS]</strong><span style="color: #000000">;</span></li>
+<li><span style="color: #000000">Afhankelijk van het in [5] ontvangen verzoek kunnen de lagen [6-8] worden aangeroepen;</span></li>
+<li><span style="color: #000000">het antwoord van de server doorloopt de lagen [2-8] in omgekeerde volgorde;</span></li>
+<li><span style="color: #000000">de aan de gebruiker getoonde view, [1], geeft dit antwoord weer;</span></li>
+</ul>
+<p><strong>Opmerking</strong><span style="color: #000000">: Als de architectuur van het project u verwart, raadpleeg dan dit schema opnieuw. Houd er rekening mee dat het DBMS door de server wordt aangesproken, niet door de client.</span></p>
+<p><span id="les-outils-utilises" name="les-outils-utilises" class="odt-bookmark-anchor"></span></p>
+<h2 id="14-gebruikte-hulpmiddelen">1.4. <span style="color: #2e74b5">Gebruikte hulpmiddelen</span></h2>
+<p>In dit document worden de volgende hulpmiddelen gebruikt (de installatie ervan wordt beschreven in hoofdstuk 2):</p>
+<ul>
+<li><strong>Node.js</strong> (versie 22 of hoger) en de pakketbeheerder <strong>npm</strong> - binnen het JavaScript-ecosysteem het equivalent van wat Java + Maven waren voor de oorspronkelijke Spring-server;</li>
+<li><strong>Visual Studio Code</strong>, een gratis code-editor, met de TypeScript-extensies - het equivalent van Spring Tool Suite (STS) en WebStorm in het oorspronkelijke document;</li>
+<li><strong>[NestJS], CLI</strong> ([@nestjs/cli]) en <strong>[Angular], CLI</strong> ([@angular/cli]), twee opdrachtregelprogramma&#x27;s die de projectstructuur genereren en de ontwikkelservers starten;</li>
+<li><strong>[MySQL] 8</strong> voor de database (het oorspronkelijke document gebruikte [MySQL] 5 - het relationele schema zelf blijft ongewijzigd);</li>
+<li><strong>Postman</strong> (of een andere HTTP-client), om de reacties van de server op URL&#x27;s met <strong>POST</strong>-verzoeken (/addAppointment, /deleteAppointment) te testen - met een browser kunnen alleen GET-verzoeken worden getest.</li>
+</ul>
+<p><span id="les-fonctionnalites-de-lapplication" name="les-fonctionnalites-de-lapplication" class="odt-bookmark-anchor"></span></p>
+<h2 id="15-functionaliteit-van-de-applicatie">1.5. <span style="color: #2e74b5">Functionaliteit van de applicatie</span></h2>
+<p>De „zakelijke” functionaliteit van de applicatie [RdvMedecins] blijft <strong>ongewijzigd</strong> ten opzichte van het oorspronkelijke document; de toegangscontrole is echter iets robuuster dan in het origineel (zie de onderstaande tabel):</p>
+<ul>
+<li>een medische praktijk heeft meerdere artsen in dienst, elk met eigen spreekuurtijdvakken;</li>
+<li>een gebruiker moet inloggen (gebruikersnaam/wachtwoord) om toegang te krijgen tot de applicatie;</li>
+<li>eenmaal ingelogd kan de gebruiker een arts en een dag kiezen en de agenda van die arts voor die dag bekijken: elk tijdvak wordt getoond als beschikbaar of als geboekt;</li>
+<li>een gebruiker met de rol <strong>ADMIN</strong> kan bovendien een beschikbaar tijdvak boeken voor een patiënt naar keuze en een bestaande afspraak annuleren;</li>
+<li>een gebruiker met de rol <strong>USER</strong> kan de agenda&#x27;s bekijken maar niet boeken of annuleren (alleen-lezentoegang) - een bewust verschil met het oorspronkelijke document, waarin de rol USER uitsluitend diende om een toegangsweigering te illustreren en helemaal niets kon bekijken (zie hoofdstuk 3, paragraaf „Authenticatie”, voor de motivering van deze keuze).</li>
+</ul>
+<p><img src="images/100000000000045F000004C3B4347F3A.png" width="336" height="365" style="width:8.879cm;height:9.67cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000045F000004C3B4347F3A.png" /></p>
+<p><span id="ce-qui-change-ce-qui-ne-change-pas" name="ce-qui-change-ce-qui-ne-change-pas" class="odt-bookmark-anchor"></span></p>
+<h2 id="16-wat-is-veranderd-en-wat-niet">1.6. <span style="color: #2e74b5">Wat is veranderd en wat niet</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i><b>Oorspronkelijk document (2014)</b></i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i><b>Dit document (2026)</b></i></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Database
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">[MySQL] 5, tabellen MEDECINS/CLIENTS/CRENEAUX/RV</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">[MySQL] 8, <b>dezelfde tabellen</b>, dezelfde kolommen, dezelfde constraints</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Server
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Java, Spring 4, Spring Data (JPA/Hibernate), Spring MVC</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">TypeScript, <b>[NestJS]</b>, <b>[TypeORM]</b>, dezelfde URL&#x27;s (nu met Engelse namen)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Client
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">JavaScript, AngularJS 1.x, Bower</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">TypeScript, <b>[Angular] 22 </b>(standalone componenten, signals), npm</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>CSS style
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Bootstrap 3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Bootstrap 5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Authentication
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Spring Security, HTTP Basic, rollen in 3 tabellen; alleen ADMIN gebruikt de applicatie</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Passport/JWT ([@nestjs/passport], [@nestjs/jwt]), een ondertekend token dat bij elk verzoek wordt meegestuurd, rollen in één kolom, <b>ADMIN volledige toegang en USER alleen-lezen</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>FR/EN internationalization
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">bibliotheek angular-translate</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">[@ngx-translate/core] + [@ngx-translate/http-loader]</div></td></tr></table>
+
+<p><span id="organisation-de-ce-document" name="organisation-de-ce-document" class="odt-bookmark-anchor"></span></p>
+<h2 id="17-opbouw-van-dit-document">1.7. <span style="color: #2e74b5">Opbouw van dit document</span></h2>
+<ol>
+<li><strong>De ontwikkelomgeving inrichten</strong> - de hulpmiddelen installeren, de database aanmaken en de server en de client voor het eerst starten.</li>
+</ol>
+<ol start="2">
+  <li><b>Inleiding tot [NestJS]</b> - de basis van het framework (modules, controllers, providers), met een miniproject om mee te beginnen.
+  </li>
+  <li><b>De [NestJS]-server voor de applicatie [RdvMedecins]</b> - de database, de [TypeORM]-entiteiten, de DAO-laag, de bedrijfslaag, de weblaag en de authenticatie en rollen op basis van JWT-tokens.
+  </li>
+  <li><b>Inleiding tot [Angular]</b> - de basis van het huidige framework (componenten, signals, services en HTTP-communicatie).
+  </li>
+  <li><b>De [Angular]-client voor de applicatie [RdvMedecins]</b> - de architectuur van de client, elk van de componenten (waaronder het inlogscherm), de Bootstrap-interface, het omschakelen van de interface tussen Frans en Engels en een stapsgewijze rondleiding door de hele applicatie.
+  </li>
+  <li>Conclusie en vervolgstappen.
+  </li>
+</ol>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze tutorial, geschreven door de AI <strong>Claude</strong> van Anthropic en nagelezen door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

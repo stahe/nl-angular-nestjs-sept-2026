@@ -1,0 +1,1174 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Een client-servervoorbeeld met Angular/NestJS">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-angular-nestjs-sept-2026/hoofdstuk-1---de-werkomgeving-inrichten.html">
+      
+      
+        <link rel="prev" href="inleiding.html">
+      
+      
+        <link rel="next" href="hoofdstuk-2---inleiding-tot-nestjs.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>2. Hoofdstuk 1 - De werkomgeving inrichten - Een client-servervoorbeeld met Angular/NestJS</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Een client-servervoorbeeld met Angular/NestJS";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-hoofdstuk-1-de-werkomgeving-inrichten" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Een client-servervoorbeeld met Angular/NestJS" class="md-header__button md-logo" aria-label="Een client-servervoorbeeld met Angular/NestJS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Een client-servervoorbeeld met Angular/NestJS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Hoofdstuk 1 - De werkomgeving inrichten
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-angular-nestjs-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Een client-servervoorbeeld met Angular/NestJS" class="md-nav__button md-logo" aria-label="Een client-servervoorbeeld met Angular/NestJS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Een client-servervoorbeeld met Angular/NestJS
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-angular-nestjs-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Hoofdstuk 1 - De werkomgeving inrichten
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="hoofdstuk-1---de-werkomgeving-inrichten.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Hoofdstuk 1 - De werkomgeving inrichten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-de-hulpmiddelen-installeren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. De hulpmiddelen installeren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-de-database-aanmaken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. De database aanmaken
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-de-nestjs-server-voor-het-eerst-starten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. De [NestJS]-server voor het eerst starten
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-de-server-testen-met-een-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. De server testen met een browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-de-nestjs-server-testen-met-postman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. De [NestJS]-server testen met Postman
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5. De [NestJS]-server testen met Postman">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#251-inloggen-en-een-token-verkrijgen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.1. Inloggen en een token verkrijgen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#252-een-beveiligde-route-aanroepen-met-het-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.2. Een beveiligde route aanroepen met het token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#253-de-routes-post-addappointment-deleteappointment-testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.3. De routes POST (/addAppointment, /deleteAppointment) testen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-de-angular-client-voor-het-eerst-starten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. De [Angular]-client voor het eerst starten
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-2---inleiding-tot-nestjs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Hoofdstuk 2 - Inleiding tot [NestJS]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-3---de-nestjs-server-voor-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Hoofdstuk 3 - De [NestJS]-server voor de applicatie [RdvMedecins]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-4---inleiding-tot-angular.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Hoofdstuk 4 - Inleiding tot [Angular]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-5---de-angular-client-van-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Hoofdstuk 5 - De [Angular]-client van de applicatie [RdvMedecins]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-6---conclusie-en-volgende-stappen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Hoofdstuk 6 - Conclusie en volgende stappen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="chapitre-1-mise-en-place-de-lenvironnement-de-travail" name="chapitre-1-mise-en-place-de-lenvironnement-de-travail" class="odt-bookmark-anchor"></span></p>
+<h1 id="2-hoofdstuk-1-de-werkomgeving-inrichten">2. <span style="color: #2e74b5">Hoofdstuk 1 - De werkomgeving inrichten</span></h1>
+<p><span id="installer-les-outils" name="installer-les-outils" class="odt-bookmark-anchor"></span></p>
+<h2 id="21-de-hulpmiddelen-installeren">2.1. <span style="color: #2e74b5">De hulpmiddelen installeren</span></h2>
+<ol>
+  <li><b>Node.js</b>: Download en installeer versie 22 (of hoger) via <a href="https://nodejs.org/"><u><span style="color: #0563c1">nodejs.org</span></u></a>. Controleer de installatie in een terminal:
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>node --version
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>npm --version
+</code></pre></div></td></tr></table></div>
+
+  </li>
+</ol>
+
+<ol>
+  <li><b>Visual Studio Code </b>(VSCode): gratis te downloaden via <a href="https://code.visualstudio.com/"><u><span style="color: #0563c1">code.visualstudio.com</span></u></a>. Installeer de extensie „TypeScript and JavaScript Language Features” (meestal al meegeleverd).
+  </li>
+  <li><b>[NestJS], CLI</b>, <b>[Angular]</b> en <b>CLI</b> - twee opdrachtregelprogramma&#x27;s die u eenmalig installeert. In een terminal van VSCode:
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-8">8</a></span>
+<span class="normal"><a href="#__codelineno-1-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-8" name="__codelineno-1-8"></a>npm install -g @nestjs/cli
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a>npm install -g @angular/cli
+</code></pre></div></td></tr></table></div>
+
+  </li>
+</ol>
+
+<ol>
+  <li><b>[MySQL] 8</b>: Installeer bijvoorbeeld met <a href="https://www.apachefriends.org/"><u><span style="color: #0563c1">XAMPP</span></u></a>, <a href="https://laragon.org/"><u><span style="color: #0563c1">Laragon</span></u></a> (onder Windows) of rechtstreeks met <a href="https://dev.mysql.com/downloads/mysql/"><u><span style="color: #0563c1">[MySQL] Community Server</span></u></a>. Een grafisch beheerprogramma (phpMyAdmin, [MySQL] Workbench, DBeaver, HeidiSQL…) maakt het vervolg gemakkelijker. Vanaf hier wordt het programma Laragon gebruikt.
+  </li>
+  <li><b>Postman</b>: gratis te downloaden via <a href="https://www.postman.com/downloads/"><u><span style="color: #0563c1">postman.com</span></u></a>.
+  </li>
+</ol>
+
+<p>Als u de code hebt gedownload, staat die in twee mappen:</p>
+<p><img src="images/10000000000001BB000000FDC84E68FF.png" width="222" height="127" style="width:5.861cm;height:3.348cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BB000000FDC84E68FF.png" /></p>
+<ul>
+  <li>in [1] de client [Angular];
+  </li>
+  <li>in [2] de server [NestJS];
+  </li>
+</ul>
+
+<p>Open de map [2] met Visual Studio [File / Open Folder]:</p>
+<p><img src="images/10000000000002530000028174CA6D63.png" width="298" height="321" style="width:7.872cm;height:8.481cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002530000028174CA6D63.png" /></p>
+<p><span id="creer-la-base-de-donnees" name="creer-la-base-de-donnees" class="odt-bookmark-anchor"></span></p>
+<h2 id="22-de-database-aanmaken">2.2. <span style="color: #2e74b5">De database aanmaken</span></h2>
+<p>Om de [MySQL]-database aan te maken die door de [NestJS]-server wordt gebruikt, gebruiken we het programma Laragon. In september 2026 is Laragon beschikbaar op URL [Download Laragon – Fast &amp; Modern Dev Environment ]. Laragon bevat hulpmiddelen waarmee u een PHP-server en de DBMS&#x27;en en [MySQL]-servers kunt installeren:</p>
+<p><img src="images/10000000000006440000030C86481A8B.png" width="643" height="312" style="width:17cm;height:8.266cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006440000030C86481A8B.png" /></p>
+<ul>
+  <li>in [1] een Apache-webserver;
+  </li>
+  <li>in [2] het DBMS [MySQL];
+  </li>
+  <li>in [3] een berichtenhulpmiddel dat we niet zullen gebruiken;
+  </li>
+  <li>[4] start alle services (Apache, [MySQL], MailPit);
+  </li>
+  <li>[5] toont de webpagina voor URL [http://localhost]. Standaard verwijst deze URL naar de map &lt;laragon-install&gt;\www, waarbij &lt;laragon-install&gt; de installatiemap van Laragon is;
+  </li>
+  <li>in [6] wordt het programma HeidiSQL gestart, waarmee u MySQL-databases kunt beheren. We gebruiken dit programma om de database aan te maken die door de [NestJS]-server wordt gebruikt;
+  </li>
+  <li>in [7] opent u een terminal; alle binaire bestanden die Laragon nodig heeft, staan in PATH;
+  </li>
+  <li>in [8] opent u Windows Verkenner in de map die bij URL [http://localhost] hoort;
+  </li>
+</ul>
+
+<p>De installatiemap van Laragon bevat de volgende onderdelen:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002DB00000324CA05B23E.png" width="314" height="345" style="display:inline-block; margin:4px;width:8.306cm;height:9.133cm;" class="odt-zoomable" data-zoom-src="images/10000000000002DB00000324CA05B23E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>In [1] bevat de map [bin] talrijke applicaties:
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000329000004CE02139058.png" width="404" height="615" style="display:inline-block; margin:4px;width:10.7cm;height:16.27cm;" class="odt-zoomable" data-zoom-src="images/1000000000000329000004CE02139058.png" /></td></tr></table>
+
+<ul>
+  <li>in [1] de Apache-webserver;
+  </li>
+  <li>in [2] een opdrachtregelterminal;
+  </li>
+  <li>in [3] een [git]-client waarmee u de verschillende versies van een project beheert;
+  </li>
+  <li>in [4] een databasebeheerprogramma;
+  </li>
+  <li>[5], een e-mailbeheerprogramma;
+  </li>
+  <li>[6], het DBMS [MySQL];
+  </li>
+  <li>[7], een andere webserver;
+  </li>
+  <li>in [8] [node.js] om JavaScript-scripts uit te voeren;
+  </li>
+  <li>[9], een teksteditor;
+  </li>
+  <li>in [10] de PHP-interpreter;
+  </li>
+  <li>[11], de [Python]-interpreter;
+  </li>
+  <li>[12], een cacheserver;
+  </li>
+</ul>
+
+<p>Laragon wordt geleverd met een uitgebreide ontwikkelomgeving. In deze cursus gebruiken we alleen het DBMS [MySQL] [6] en [heidisql] voor het grafische beheer;</p>
+<p>Ga als volgt te werk om de [MySQL]-database aan te maken die de [NestJS]-server nodig heeft:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006440000030C352A3F89.png" width="503" height="244" style="display:inline-block; margin:4px;width:13.301cm;height:6.468cm;" class="odt-zoomable" data-zoom-src="images/10000000000006440000030C352A3F89.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>In [1] moeten alle services zijn gestart;
+  </li>
+  <li>In [2] kunt u met de optie [Database] de database beheren;
+  </li>
+</ul>
+
+<p>De optie [Database] start een hulpprogramma met de naam HeidiSQL:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000008D2000003C91FBD37B4.png" width="621" height="266" style="display:inline-block; margin:4px;width:16.431cm;height:7.05cm;" class="odt-zoomable" data-zoom-src="images/10000000000008D2000003C91FBD37B4.png" /></td></tr></table>
+
+<ul>
+  <li>In [1] kunt u verschillende DBMS-opties kiezen. De standaardwaarde is het DBMS MySQL. Dat is prima;
+  </li>
+  <li>in [2] meldt u zich aan bij HeidiSQL;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003FD0000018A35CBA47C.png" width="357" height="138" style="display:inline-block; margin:4px;width:9.449cm;height:3.649cm;" class="odt-zoomable" data-zoom-src="images/10000000000003FD0000018A35CBA47C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002A4000001C70316A390.png" width="237" height="159" style="display:inline-block; margin:4px;width:6.26cm;height:4.21cm;" class="odt-zoomable" data-zoom-src="images/10000000000002A4000001C70316A390.png" /></td></tr></table>
+
+<ul>
+  <li>In [1-2] voert u het SQL-bestand uit en selecteert u vervolgens het bestand [dbrdvmedecins.sql], dat u vindt in de map [rdvmedecins-nestjs-server/database]:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001CA000002F2946B0D5A.png" width="198" height="324" style="width:5.226cm;height:8.58cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001CA000002F2946B0D5A.png" /></p>
+<p>Het uitvoeren van het bestand [3] maakt de database [dbrdvmedecins] aan die door de [NestJS]-server wordt gebruikt. Om deze te bekijken, voert u in HeidiSQL F5 uit om de weergave te vernieuwen:</p>
+<p><img src="images/10000000000002A50000031EFB250513.png" width="213" height="250" style="width:5.639cm;height:6.609cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002A50000031EFB250513.png" /></p>
+<p>De database [dbrdvmedecins] is aangemaakt. U kunt de inhoud ervan bekijken:</p>
+<p><img src="images/100000000000053F00000271DC17B512.png" width="602" height="280" style="width:15.921cm;height:7.408cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000053F00000271DC17B512.png" /></p>
+<ul>
+  <li>in [1-3] de tabel [clients];
+    <ul>
+      <li>[id] is de primaire sleutel van de tabel;
+      </li>
+      <li>[version] is het versienummer van de rij. Dit nummer wordt verhoogd telkens wanneer de rij wordt gewijzigd;
+      </li>
+      <li>[title, last_name, first_name] identificeert de persoon;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><img src="images/100000000000052A0000026BD3179386.png" width="602" height="282" style="width:15.921cm;height:7.454cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000052A0000026BD3179386.png" /></p>
+<ul>
+  <li>in [1-3] de tabel [doctors];
+    <ul>
+      <li>[id] is de primaire sleutel van de tabel;
+      </li>
+      <li>[version] is het versienummer van de rij;
+      </li>
+      <li>[title, last_name, first_name] identificeert de persoon;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><img src="images/10000000000005FE000002C6FB6943F4.png" width="602" height="278" style="width:15.921cm;height:7.368cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000005FE000002C6FB6943F4.png" /></p>
+<ul>
+  <li>In [1-3] de tabel met de afspraaktijdvakken van de artsen, [slots]:
+    <ul>
+      <li>[id]: primaire sleutel;
+      </li>
+      <li>[version]: versienummer van de rij;
+      </li>
+      <li>[doctor_id]: refererende sleutel die verwijst naar de primaire sleutel van de arts;
+      </li>
+      <li>[start_hour, start_minute]: uur en minuten van het begin van het tijdvak. [8,20] betekent dus 8:20 uur.
+      </li>
+      <li>[end_hour, end_minute]: uur en minuten van het einde van het spreekuur.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><img src="images/10000000000005EB0000024E23D6EF19.png" width="602" height="234" style="width:15.921cm;height:6.198cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000005EB0000024E23D6EF19.png" /></p>
+<ul>
+  <li>In [1-3] de tabel [appointments] met de geplande afspraken;
+    <ul>
+      <li>[id]: primaire sleutel;
+      </li>
+      <li>[version]: versienummer;
+      </li>
+      <li>[day]: datum van de afspraak;
+      </li>
+      <li>[slot_id]: refererende sleutel die verwijst naar de primaire sleutel van het afspraaktijdvak. Omdat een tijdvak aan een arts is gekoppeld, weten we welke arts deze afspraak behandelt;
+      </li>
+      <li>[client_id]: refererende sleutel naar het nummer (primaire sleutel) van de patiënt die op de afspraak komt;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><img src="images/100000000000066300000266A61EA136.png" width="602" height="226" style="width:15.921cm;height:5.978cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000066300000266A61EA136.png" /></p>
+<ul>
+  <li>in [1-3] de tabel [users], die de gebruikers bevat die de applicatie [NestJS] mogen gebruiken;
+    <ul>
+      <li>[id, version]: primaire sleutel, versienummer;
+      </li>
+      <li>[login, password]: inloggegevens van de gebruiker;
+      </li>
+      <li>[name]: naam van de gebruiker;
+      </li>
+      <li>[role]: de rol van de gebruiker. [ADMIN] heeft volledige toegangsrechten. [USER] heeft alleen-lezentoegang. Deze gebruiker kan de agenda van een arts bekijken, maar geen afspraak plannen of annuleren;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><span id="lancer-le-serveur-nestjs-pour-la-premiere-fois" name="lancer-le-serveur-nestjs-pour-la-premiere-fois" class="odt-bookmark-anchor"></span></p>
+<h2 id="23-de-nestjs-server-voor-het-eerst-starten">2.3. <span style="color: #2e74b5">De [NestJS]-server voor het eerst starten</span></h2>
+<p>Typ in de map [rdvmedecins-nestjs-server] de volgende opdrachten in een terminal:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>npm install
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>cp .env.example .env
+</code></pre></div></td></tr></table></div>
+<p>Het bestand [.env] stelt omgevingsvariabelen in:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span>
+<span class="normal"><a href="#__codelineno-3-21">21</a></span>
+<span class="normal"><a href="#__codelineno-3-22">22</a></span>
+<span class="normal"><a href="#__codelineno-3-23">23</a></span>
+<span class="normal"><a href="#__codelineno-3-24">24</a></span>
+<span class="normal"><a href="#__codelineno-3-25">25</a></span>
+<span class="normal"><a href="#__codelineno-3-26">26</a></span>
+<span class="normal"><a href="#__codelineno-3-27">27</a></span>
+<span class="normal"><a href="#__codelineno-3-28">28</a></span>
+<span class="normal"><a href="#__codelineno-3-29">29</a></span>
+<span class="normal"><a href="#__codelineno-3-30">30</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="c1"># -----------------------------------------------------------------------</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="c1"># Voorbeeldconfiguratiebestand.</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="c1"># Dit bestand kopiëren naar [.env] en de waarden vervolgens aanpassen aan de eigen machine.</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="c1"># Het bestand [.env] mag nooit worden gedeeld of gecommit (wachtwoorden).</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="c1"># -----------------------------------------------------------------------</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="c1"># luisterpoort van de NestJS-server (de oorspronkelijke Spring-server luisterde op 8080)</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="na">PORT</span><span class="o">=</span><span class="s">8080</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="c1"># verbindingsparameters voor de MySQL-database [dbrdvmedecins]</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="na">DB_HOST</span><span class="o">=</span><span class="s">localhost</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="na">DB_PORT</span><span class="o">=</span><span class="s">3306</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="na">DB_USERNAME</span><span class="o">=</span><span class="s">root</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a><span class="na">DB_PASSWORD</span><span class="o">=</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a><span class="na">DB_DATABASE</span><span class="o">=</span><span class="s">dbrdvmedecins</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a>
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a><span class="c1"># alleen tijdens de ontwikkeling: TypeORM kan automatisch de tabellen</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="c1"># aanmaken/bijwerken op basis van de entiteiten. Hier is dit uitgeschakeld omdat we een</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a><span class="c1"># eigen SQL-script [database/dbrdvmedecins.sql] meeleveren, zoals het oorspronkelijke Spring-project deed.</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a><span class="na">DB_SYNCHRONIZE</span><span class="o">=</span><span class="s">false</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21"></a>
+<a id="__codelineno-3-22" name="__codelineno-3-22"></a><span class="c1"># -----------------------------------------------------------------------</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23"></a><span class="c1"># authenticatie (zie src/auth/)</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24"></a><span class="c1"># -----------------------------------------------------------------------</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25"></a><span class="c1"># geheime sleutel voor het ondertekenen/verifiëren van JWT-tokens - MOET worden gewijzigd</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26"></a><span class="c1"># in productie (een lange willekeurige tekenreeks, nooit gecommit).</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27"></a><span class="na">JWT_SECRET</span><span class="o">=</span><span class="s">change-me-to-a-long-random-string</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28"></a><span class="c1"># geldigheidsduur van een JWT-token (zie de documentatie van de bibliotheek [ms]:</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29"></a><span class="c1"># "60", "2h", "7d"...)</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30"></a><span class="na">JWT_EXPIRES_IN</span><span class="o">=</span><span class="s">2h</span>
+</code></pre></div></td></tr></table></div>
+<p>Pas het zojuist aangemaakte bestand .env aan op uw [MySQL]-installatie (gebruikersnaam, wachtwoord, poort). Omdat authenticatie is toegevoegd (zie hoofdstuk 3), bevat dit bestand ook een sleutel JWT_SECRET: de voorbeeldwaarde volstaat om dit document te volgen, maar moet vóór elk echt gebruik worden vervangen door een voor u unieke willekeurige tekenreeks.</p>
+<p>Start vervolgens de server:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>npm run start:dev
+</code></pre></div></td></tr></table></div>
+<p>De console toont achtereenvolgens: het opstarten van de [NestJS]-module, de lijst met routes die door de controllers worden aangeboden (RdvMedecinsController, daarna AuthController en de route /login) en ten slotte de bevestiging van het opstarten:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span>
+<span class="normal"><a href="#__codelineno-5-14">14</a></span>
+<span class="normal"><a href="#__codelineno-5-15">15</a></span>
+<span class="normal"><a href="#__codelineno-5-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>[Nest] RoutesResolver RdvMedecinsController {/}:
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>[Nest] RouterExplorer Mapped {/getAllDoctors, GET} route
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>[Nest] RouterExplorer Mapped {/getAllClients, GET} route
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>[Nest] RouterExplorer Mapped {/getAllSlots/:doctorId, GET} route
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a>[Nest] RouterExplorer Mapped {/getDoctorAppointmentsOfDay/:doctorId/:day, GET} route
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a>[Nest] RouterExplorer Mapped {/getDoctorScheduleOfDay/:doctorId/:day, GET} route
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a>[Nest] RouterExplorer Mapped {/getDoctorById/:id, GET} route
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a>[Nest] RouterExplorer Mapped {/getClientById/:id, GET} route
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a>[Nest] RouterExplorer Mapped {/getSlotById/:id, GET} route
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a>[Nest] RouterExplorer Mapped {/getAppointmentById/:id, GET} route
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a>[Nest] RouterExplorer Mapped {/addAppointment, POST} route
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a>[Nest] RouterExplorer Mapped {/deleteAppointment, POST} route
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a>[Nest] RoutesResolver AuthController {/}:
+<a id="__codelineno-5-14" name="__codelineno-5-14"></a>[Nest] RouterExplorer Mapped {/login, POST} route
+<a id="__codelineno-5-15" name="__codelineno-5-15"></a>[Nest] NestApplication Nest application successfully started
+<a id="__codelineno-5-16" name="__codelineno-5-16"></a>[RdvMedecins] NestJS server started on http://localhost:8080
+</code></pre></div></td></tr></table></div>
+<p>Deze console-uitvoer bevestigt dat de server inderdaad luistert op poort 8080 - <strong>precies dezelfde poort als die van de Spring Boot-server in het oorspronkelijke document</strong>, die om die reden bewust is gekozen.</p>
+<p><span id="tester-le-serveur-avec-un-navigateur" name="tester-le-serveur-avec-un-navigateur" class="odt-bookmark-anchor"></span></p>
+<h2 id="24-de-server-testen-met-een-browser">2.4. <span style="color: #2e74b5">De server testen met een browser</span></h2>
+<p>Omdat authenticatie is toegevoegd (hoofdstuk 3), vereisen <strong>alle</strong> routes van RdvMedecinsController een geldig JWT-token: een browser alleen is dus niet meer voldoende om ze rechtstreeks te testen. Bijvoorbeeld:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>http://localhost:[8080/getAllDoctors]
+</code></pre></div></td></tr></table></div>
+<p>geeft nu zonder token een fout 401 Unauthorized:</p>
+<p><img src="images/100000000000048A000001AAB838806D.png" width="581" height="213" style="width:15.372cm;height:5.636cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000048A000001AAB838806D.png" /></p>
+<p>Dit is het verwachte gedrag: dit antwoord bevestigt dat de server zijn routes goed beschermt. Postman (volgende paragraaf) is nodig om een token te verkrijgen en vervolgens te gebruiken.</p>
+<p><span id="tester-le-serveur-avec-postman" name="tester-le-serveur-avec-postman" class="odt-bookmark-anchor"></span></p>
+<h2 id="25-de-nestjs-server-testen-met-postman">2.5. <span style="color: #4f81bd"><span style="color: #2e74b5">De </span>[NestJS]<span style="color: #2e74b5">-server testen met Postman</span></span></h2>
+<p>Het programma Postman is beschikbaar op URL [https://www.postman.com/downloads/]. Mogelijk moet u een account aanmaken.</p>
+<p>Start alle Laragon-services en open vervolgens de desktopapplicatie Postman:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002DD000001CDECEE907C.png" width="294" height="184" style="display:inline-block; margin:4px;width:7.766cm;height:4.881cm;" class="odt-zoomable" data-zoom-src="images/10000000000002DD000001CDECEE907C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000020D0000014C25D78584.png" width="263" height="166" style="display:inline-block; margin:4px;width:6.946cm;height:4.392cm;" class="odt-zoomable" data-zoom-src="images/100000000000020D0000014C25D78584.png" /></td></tr></table>
+
+<ul>
+  <li>Maak in [1-2] een HTTP-verzoek aan om de server voor het beheer van de afspraken van de artsen te bevragen;
+  </li>
+</ul>
+
+<p><span id="se-connecter-et-obtenir-un-jeton" name="se-connecter-et-obtenir-un-jeton" class="odt-bookmark-anchor"></span></p>
+<h3 id="251-inloggen-en-een-token-verkrijgen">2.5.1. <span style="color: #1f4d78">Inloggen en een token verkrijgen</span></h3>
+<ol>
+  <li>Maak een nieuw Postman-verzoek met de methode <b>POST</b>, URL http://localhost:8080/login;
+  </li>
+  <li>Selecteer op het tabblad <b>[Body]</b> de optie <b>„raw</b>” en daarna het formaat <b>JSON</b> en voer in: {&quot;login&quot;: &quot;admin&quot;, &quot;password&quot;: &quot;admin&quot;} (of „user/user” om de rol USER te testen);
+  </li>
+  <li>Verstuur het verzoek.
+  </li>
+</ol>
+
+<p><img src="images/100000000000057C000004484B69727F.png" width="602" height="470" style="width:15.921cm;height:12.427cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000057C000004484B69727F.png" /></p>
+<ul>
+  <li>in [1-2] het verzoek POST aan de server [NestJS] die op poort 8080 draait;
+  </li>
+  <li>in [3-5] de body van het verzoek. Hiermee wordt aan de server de JSON-tekenreeks verzonden met de inloggegevens van de gebruiker die probeert in te loggen, in dit geval admin/admin;
+  </li>
+  <li>in [6] het antwoord van de server;
+  </li>
+  <li>in [7] het authenticatietoken dat latere verzoeken naar de server moeten sturen om aan te geven: „ik ben al geauthenticeerd”;
+  </li>
+</ul>
+
+<p>Kopieer de waarde van accessToken: dit is het token dat u voortaan bij elk volgend verzoek moet meesturen. In het bovenstaande voorbeeld is het te kopiëren token „eyJ...zoM” (zonder de aanhalingstekens).</p>
+<p><span id="appeler-une-route-protegee-avec-le-jeton" name="appeler-une-route-protegee-avec-le-jeton" class="odt-bookmark-anchor"></span></p>
+<h3 id="252-een-beveiligde-route-aanroepen-met-het-token">2.5.2. <span style="color: #1f4d78">Een beveiligde route aanroepen met het token</span></h3>
+<p>Selecteer voor GET /getAllDoctors (of elke andere route die begint met RdvMedecinsController) in Postman op het tabblad <strong>Authorization</strong> het type <strong>Bearer Token</strong> en plak het hierboven gekopieerde token (Postman voegt dan automatisch de header Authorization: Bearer &lt;token&gt; toe).</p>
+<p><img src="images/10000000000005590000054A64AFF51E.png" width="602" height="595" style="width:15.921cm;height:15.744cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000005590000054A64AFF51E.png" /></p>
+<ul>
+  <li>in [1-2] het naar de server verzonden verzoek. Hiermee wordt de lijst met artsen in de database opgevraagd;
+  </li>
+  <li>In [3-5] moet het verzoek het authenticatietoken bevatten. Selecteer in [4] [Bearer Token] en plak in [5] het authenticatietoken dat u eerder hebt gekopieerd;
+  </li>
+  <li>in [7] het antwoord van de server;
+  </li>
+</ul>
+
+<p><span id="tester-les-routes-post-ajouterrv-supprimerrv" name="tester-les-routes-post-ajouterrv-supprimerrv" class="odt-bookmark-anchor"></span></p>
+<h3 id="253-de-routes-post-addappointment-deleteappointment-testen">2.5.3. <span style="color: #1f4d78">De routes POST (/addAppointment, /deleteAppointment) testen</span></h3>
+<p>Volg dezelfde procedure als hierboven (methode POST, body JSON, Bearer Token), precies zoals het oorspronkelijke document de Chrome-extensie „Advanced Rest [Client]” voor dezelfde routes gebruikte.</p>
+<p>Opmerking: De volgende Postman-verzoeken vindt u in de collectie [rdvmedecins-nestJS.postman_collection.json]:</p>
+<p><img src="images/100000000000029C0000030B2B251723.png" width="334" height="390" style="width:8.837cm;height:10.306cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029C0000030B2B251723.png" /></p>
+<p>Druk in Postman op Ctrl-0 om de collectie te laden:</p>
+<p><img src="images/10000000000005F4000002A81D1A727B.png" width="602" height="268" style="width:15.921cm;height:7.103cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000005F4000002A81D1A727B.png" /></p>
+<ul>
+  <li>Klik op [1] om de collectie te laden en selecteer het collectiebestand. Zodra de collectie is geladen, worden de bijbehorende verzoeken getoond:
+  </li>
+</ul>
+
+<p><img src="images/10000000000003FC00000334CABD0B35.png" width="510" height="410" style="width:13.494cm;height:10.848cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003FC00000334CABD0B35.png" /></p>
+<p>Om /addAppointment te testen met het token van een account <strong>ADMIN</strong>:</p>
+<ol>
+  <li>Postman-verzoek, methode <b>POST</b>, URL http://localhost:8080/addAppointment;
+  </li>
+  <li><b>Tabblad </b>Authorization: Bearer Token, token van admin;
+  </li>
+  <li><b>Tabblad [Body]</b>: raw, JSON: {&quot;day&quot;: &quot;2026-09-13&quot;, &quot;clientId&quot;: 1, &quot;slotId&quot;: 5};
+  </li>
+  <li>Verstuur het verzoek.
+  </li>
+</ol>
+
+<p><img src="images/100000000000058A00000529ABEBAFF4.png" width="602" height="561" style="width:15.921cm;height:14.831cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000058A00000529ABEBAFF4.png" /></p>
+<p>Met HeidiSQL kunt u controleren dat er een afspraak aan de database is toegevoegd:</p>
+<p><img src="images/10000000000006A400000266AF435029.png" width="602" height="218" style="width:15.921cm;height:5.77cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006A400000266AF435029.png" /></p>
+<p>Om /deleteAppointment te testen, volgt u dezelfde procedure met de body {&quot;appointmentId&quot;: 2} (de id van de te annuleren afspraak (8) hierboven).</p>
+<p><img src="images/100000000000058D0000034C0DB83F3D.png" width="602" height="357" style="width:15.921cm;height:9.454cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000058D0000034C0DB83F3D.png" /></p>
+<ul>
+  <li>in [4] staat het nummer hierboven voor de afspraak die moet worden verwijderd;
+  </li>
+</ul>
+
+<p><img src="images/10000000000005B2000003C2245B59CC.png" width="602" height="397" style="width:15.921cm;height:10.504cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000005B2000003C2245B59CC.png" /></p>
+<ul>
+  <li>in [5-7] het authenticatietoken;
+  </li>
+  <li>in [9] het antwoord van de server. [status=0] geeft aan dat de bewerking is geslaagd. Dit kunt u controleren met HeidiSQL:
+  </li>
+</ul>
+
+<p><img src="images/100000000000058D000002644C63689A.png" width="602" height="259" style="width:15.921cm;height:6.856cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000058D000002644C63689A.png" /></p>
+<ul>
+  <li>in [3] bestaat afspraak nr. 2 niet meer;
+  </li>
+</ul>
+
+<p><strong>Probeer het zelf</strong>: herhaal hetzelfde verzoek /addAppointment met het token van het account <strong>USER</strong> (user/user) in plaats van het token van admin: het antwoord wordt dan 403 Forbidden, met de melding „role [USER] does not allow this action (required role: ADMIN)” - een concrete demonstratie van de rolgebaseerde toegangscontrole die in hoofdstuk 3 is geïmplementeerd.</p>
+<p><span id="lancer-le-client-angular-pour-la-premiere-fois" name="lancer-le-client-angular-pour-la-premiere-fois" class="odt-bookmark-anchor"></span></p>
+<h2 id="26-de-angular-client-voor-het-eerst-starten">2.6. <span style="color: #2e74b5">De [Angular]-client voor het eerst starten</span></h2>
+<p>In de map rdvmedecins-angular-client (de [NestJS]-server moet eerst draaien):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>npm install
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>npm start
+</code></pre></div></td></tr></table></div>
+<p>Open vervolgens http://localhost:4200 in een browser: eerst verschijnt het inlogscherm (zie hoofdstuk 5).</p>
+<p><img src="images/100000000000047D000004FB67E763FF.png" width="345" height="382" style="width:9.119cm;height:10.119cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000047D000004FB67E763FF.png" /></p>
+<ul>
+  <li>in [1] de URL van de server die de [Angular]-applicatie aanbiedt;
+  </li>
+  <li>[2] de URL van de server [NestJS] die de database [rdvmedecins] beheert;
+  </li>
+</ul>
+
+<p>Het is belangrijk om te begrijpen dat er hier twee webservers zijn, waarvan de ene als client van de andere optreedt.</p>
+<p>Met twee knoppen met het label „FR” en „EN” in de rechterbovenhoek kunt u de interface naar het Frans of het Engels omschakelen, nog voordat u bent ingelogd. Log in met een van de twee demoaccounts (admin/admin, volledige toegang, of user/user, alleen-lezen) om toegang te krijgen tot de rest van de applicatie. Hoofdstuk 5 bevat een gedetailleerde handleiding voor het gebruik van deze client, met schermafbeeldingen bij elke stap.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze tutorial, geschreven door de AI <strong>Claude</strong> van Anthropic en nagelezen door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
